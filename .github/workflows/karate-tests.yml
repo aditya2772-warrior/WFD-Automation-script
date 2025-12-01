@@ -1,4 +1,4 @@
-name: Run Karate UI 
+name: Run Karate Tests
 
 on:
   push:
@@ -7,34 +7,28 @@ on:
     branches: [ "main" ]
 
 jobs:
-  run-karate-tests:
+  run-tests:
     runs-on: ubuntu-latest
 
     steps:
-
-      # Step 1: Checkout the code
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # Step 2: Setup JDK 17 (Karate recommended)
-      - name: Set up Java
+      - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
 
-      # Step 3: Setup Maven
       - name: Setup Maven
         uses: stCarolas/setup-maven@v4.5
         with:
           maven-version: '3.9.6'
 
-      # Step 4: Run all Karate tests
       - name: Run Karate Tests
-        run: mvn test -Dtest=*Test -DfailIfNoTests=false
+        run: mvn test -DfailIfNoTests=false
 
-      # Step 5: Upload test report (HTML)
-      - name: Upload Karate Report
+      - name: Upload Karate Reports
         uses: actions/upload-artifact@v4
         with:
           name: karate-reports
